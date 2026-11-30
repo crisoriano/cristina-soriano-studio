@@ -1,5 +1,6 @@
 import { Reveal } from "./Reveal";
 import book from "@/assets/book.jpg";
+import { HowIBuilt } from "./HowIBuilt";
 
 const earlier = [
   { year: "2021", name: "Vibing Free Music", note: "Lo-fi YouTube channel", href: "https://www.youtube.com/@vibingfreemusic4116" },
@@ -28,8 +29,8 @@ export function Lab() {
 
         <div className="mt-20 grid md:grid-cols-12 gap-8">
           {/* Mystina */}
-          <Reveal className="md:col-span-6">
-            <div className="h-full rounded-2xl border border-background/15 p-8">
+          <Reveal className="md:col-span-6 self-start">
+            <div className="rounded-2xl border border-background/15 p-8">
               <p className="eyebrow !text-rosa/80">2026 · Editorial blog</p>
               <h3 className="font-serif text-3xl mt-3">Mystina</h3>
               <p className="mt-4 text-background/70 leading-relaxed">
@@ -43,23 +44,8 @@ export function Lab() {
           </Reveal>
 
           {/* This portfolio */}
-          <Reveal delay={0.1} className="md:col-span-6">
-            <a
-              href="https://github.com/crisoriano/cristina-soriano-studio"
-              target="_blank"
-              rel="noreferrer"
-              className="group block h-full rounded-2xl border border-background/15 p-8 hover:bg-background/5 transition-colors"
-            >
-              <p className="eyebrow !text-rosa/80">2026 · Design & code</p>
-              <h3 className="font-serif text-3xl mt-3">This portfolio</h3>
-              <p className="mt-4 text-background/70 leading-relaxed">
-                Designed and built with AI as a co-pilot: personal brand system, responsive
-                layout, motion and automated publishing from GitHub to my own server.
-              </p>
-              <span className="inline-flex items-center gap-2 mt-6 text-sm text-rosa underline-grow">
-                View the code ↗
-              </span>
-            </a>
+          <Reveal delay={0.1} className="md:col-span-6 self-start">
+            <HowIBuilt />
           </Reveal>
 
           {/* Book */}

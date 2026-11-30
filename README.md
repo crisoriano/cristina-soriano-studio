@@ -18,7 +18,7 @@ Designed and built by me, with AI as a co-pilot.
 | Experience | Interactive timeline, from Madrid (2021) to Hamburg (2026) |
 | Approach | Interactive Venn diagram: data, psychology and AI, with me in the middle |
 | Currently exploring | Focus areas at MEYLE AG, on cards that tilt with the cursor |
-| Ideas lab | Side projects and **Identity Lab**, my portfolio service for other professionals |
+| Ideas lab | Side projects, “How I built it” and **Identity Lab**, my portfolio service for other professionals |
 | Education | Psychology degree and Master in Digital Marketing (ESIC) |
 | Beyond work | Who I am, my roots and my balance, in three tabs |
 | Contact | Contact form that prepares an email, plus a downloadable CV |
@@ -32,10 +32,11 @@ Designed and built by me, with AI as a co-pilot.
 
 ## Tech stack
 
-- [TanStack Start](https://tanstack.com/start) (React + Vite, server-side rendering)
+- [TanStack Start](https://tanstack.com/start) (React + Vite 8), prerendered as a static site
 - Tailwind CSS v4
 - Framer Motion
 - TypeScript
+- Docker + nginx (unprivileged), published with GitHub Actions to `ghcr.io`
 
 ## Run it locally
 
@@ -48,7 +49,13 @@ Then open http://localhost:5173 (or the port shown in the terminal).
 
 ## Publishing
 
-Hosted on my own server: every change pushed to `main` is published automatically (setup in progress).
+Hosted on my own server: every push to `main` builds a Docker image with GitHub Actions,
+Watchtower updates the container and Cloudflare Tunnel serves it at portfolio.mystina.blog.
+Server setup: [`deploy/GUIA_JUAN.md`](deploy/GUIA_JUAN.md).
+
+```bash
+npm run build      # static site in dist/client
+```
 
 ---
 

@@ -1,0 +1,27 @@
+# Portfolio de Cristina Soriano en el servidor de Juan.
+# Uso: copiar esta carpeta al servidor y ejecutar `docker compose up -d`.
+# Ver deploy/GUIA_JUAN.md.
+name: portfolio
+
+services:
+  web:
+    image: ghcr.io/crisoriano/cristina-soriano-studio:latest
+    container_name: portfolio-web
+    restart: unless-stopped
+    ports:
+      # Solo accesible desde el propio servidor; la publica Cloudflare Tunnel.
+      - "127.0.0.1:${PUERTO_WEB:-3020}:8080"
+    labels:
+      - com.centurylinklabs.watchtower.scope=portfolio
+
+  # Actualiza solo el contenedor del portfolio (scope "portfolio"),
+  # sin tocar Capse Carpfishing ni el blog Mystina.
+  watchtower:
+    image: containrrr/watchtower
+    container_name: portfolio-watchtower
+    restart: unless-stopped
+    command: --scope portfolio --interval 300 --cleanup
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    labels:
+      - com.centurylinklabs.watchtower.scope=portfolio
